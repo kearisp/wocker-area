@@ -87,10 +87,12 @@ const service = context.get(MyService);
 
 - No comments that just restate what the code does. Only comment a non-obvious WHY (an external quirk, a workaround, a gotcha) — if the code already makes it obvious, leave it uncommented.
 - CLI command names (`@Command(...)`) are single-colon (`namespace:action`) only — never nested/double-colon names like `namespace:action:action`. Use a flag (e.g. `--remove`/`-r`) on the existing command instead of a new nested command name.
+- Don't declare constants in the same file where they're used. Put them in a separate file (e.g. the package's `env.ts`) and import them.
+- One export per file: each helper function goes to its own `utils/<name>.ts`, each type to its own `types/<Name>.ts`. Don't bundle several functions or types into one module.
 
 ## Dependencies
 
-Never add, remove, or bump dependencies in any `package.json` by hand (including transitive fixes like dropping a now-redundant `@types/*` package). If a dependency change looks like the right fix, stop and ask instead of editing.
+Never edit dependencies in any `package.json` by hand (including transitive fixes like dropping a now-redundant `@types/*` package) — always go through npm commands (`npm install`, `npm uninstall`, etc. with the right `--workspace`). Before installing a new package, say which package is needed and why the task can't be done without it.
 
 ## Versioning
 

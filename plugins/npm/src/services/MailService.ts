@@ -1,4 +1,4 @@
-import {ImapFlow, ExistsEvent, MailboxLockObject} from "imapflow";
+import type {ImapFlow, ExistsEvent, MailboxLockObject} from "imapflow";
 import {Injectable, KeystoreService} from "@wocker/core";
 import {promptConfirm, promptInput} from "@wocker/prompts";
 import {Message} from "../makes/Message";
@@ -50,7 +50,9 @@ export class MailService {
         const user = await this.getLogin();
         const pass = await this.getPassword();
 
-        return new ImapFlow({
+        const imapflow = await import("imapflow");
+
+        return new imapflow.ImapFlow({
             host,
             port,
             secure,

@@ -2,12 +2,14 @@ import {
     Controller,
     Description,
     Command,
+    Option,
     Param,
     Event
 } from "@wocker/core";
 import {promptInput} from "@wocker/prompts";
 import {NpmService} from "../services/NpmService";
 import {MailService} from "../services/MailService";
+import {TokenTable} from "../makes/TokenTable";
 
 
 @Controller()
@@ -60,6 +62,49 @@ export class NpmController {
         }
 
         await this.npmService.createToken(packageName);
+    }
+
+    @Command("npm:list-tokens")
+    @Description("List access tokens")
+    public async listTokens(
+        @Option("name", "n")
+        @Description("Filter by token name")
+        name?: string,
+        @Option("package", "p")
+        @Description("Filter by package or scope the token is limited to")
+        packageName?: string,
+        @Option("expired", "e")
+        @Description("Show only expired tokens")
+        expired?: boolean
+    ): Promise<string> {
+        const tokens = await this.npmService.listTokens({
+            name,
+            package: packageName,
+            expired
+        });
+
+        if(tokens.length === 0) {
+            return "No tokens found";
+        }
+
+        const table = new TokenTable();
+
+        table.push(...tokens);
+
+        return table.toString();
+    }
+
+    @Command("npm:delete-token [token]")
+    @Description("Delete an access token")
+    public async deleteToken(
+        @Param("token")
+        @Description("Token ID from the list, or the first characters of its key")
+        token?: string,
+        @Option("yes", "y")
+        @Description("Skip confirmation")
+        yes?: boolean
+    ): Promise<string> {
+        return this.npmService.deleteToken(token, yes);
     }
 
     @Event("finish")

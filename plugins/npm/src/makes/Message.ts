@@ -1,6 +1,4 @@
-import {FetchMessageObject} from "imapflow";
-import {simpleParser} from "mailparser";
-import {parse as parseHtml} from "node-html-parser";
+import type {FetchMessageObject} from "imapflow";
 
 
 export class Message {
@@ -12,6 +10,9 @@ export class Message {
         if(!this.data.source) {
             return null;
         }
+
+        const {simpleParser} = await import("mailparser");
+        const {parse: parseHtml} = await import("node-html-parser");
 
         const parsedMail = await simpleParser(this.data.source);
 

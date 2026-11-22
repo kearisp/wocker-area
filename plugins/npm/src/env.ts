@@ -1,5 +1,7 @@
 export const NPM_LOGIN_KEY = "NPM_LOGIN";
 export const NPM_PASSWORD_KEY = "NPM_PASSWORD";
+export const NPM_TOKENS_PATH = "/-/npm/v1/tokens";
+export const NPM_TOKEN_ID_LENGTH = 6;
 export const MAIL_IMAP_HOST_KEY = "MAIL_IMAP_HOST";
 export const MAIL_IMAP_PORT_KEY = "MAIL_IMAP_PORT";
 export const MAIL_IMAP_SECURE_KEY = "MAIL_IMAP_SECURE";

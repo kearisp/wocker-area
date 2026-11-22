@@ -28,9 +28,15 @@
 [submodule "plugins/cron"]
 	path = plugins/cron
 	url = git@github.com:kearisp/wocker-cron-plugin.git
+[submodule "plugins/db"]
+	path = plugins/db
+	url = git@github.com:kearisp/wocker-db-plugin.git
 [submodule "plugins/elastic"]
 	path = plugins/elastic
 	url = git@github.com:kearisp/wocker-elastic-plugin.git
+[submodule "plugins/kb"]
+	path = plugins/kb
+	url = git@github.com:kearisp/wocker-kb-plugin.git
 [submodule "plugins/mail"]
 	path = plugins/mail
 	url = git@github.com:kearisp/wocker-mail-plugin.git
