@@ -40,12 +40,13 @@ npm run clear
 
 ## Architecture
 
-**Monorepo with npm workspaces** — strict build order: `utils` and `core` first, everything else after (enforced via `wait-on` polling for `.tsbuildinfo` files).
+**Monorepo with npm workspaces** — strict build order: `helpers` → `core` → everything else (enforced via `wait-on` polling for `.tsbuildinfo` files).
 
 ```
 packages/
+  helpers/      # Standalone helpers, no @wocker deps (FileSystem, JsonEditor, Version*, Volume, exec/spawn)
   core/         # DI framework, CLI routing, base module system
-  utils/        # Shared UI/prompt utilities
+  prompts/      # CLI prompts
   testing/      # Test.createTestingModule() helper
   docker/       # Docker API wrapper (dockerode)
   docker-mock/  # Docker mock for tests (ModemMock)
