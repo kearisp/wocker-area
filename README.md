@@ -66,7 +66,6 @@ wocker-area/
 │   ├── cron/              # Cron job management
 │   ├── elastic/           # Elasticsearch integration
 │   ├── mail/              # Mail service integration
-│   ├── mariadb/           # MariaDB database support
 │   ├── memcached/         # Memcached caching
 │   ├── mongodb/           # MongoDB database support
 │   ├── ollama/            # Ollama integration
@@ -138,7 +137,7 @@ npm run clear
 - `npm run build:utils` - Build utils package
 - `npm run build:testing` - Build testing utilities
 - `npm run build:ws` - Build CLI tool
-- `npm run build:plugin-*` - Build specific plugin (cron, elastic, mail, mariadb, memcached, mongodb, ollama, pgsql, redis, rproxy, storage)
+- `npm run build:plugin-*` - Build specific plugin (cron, elastic, mail, memcached, mongodb, ollama, pgsql, redis, rproxy, storage)
 
 ### Watch Scripts
 - `npm start` or `npm run watch` - Watch all packages

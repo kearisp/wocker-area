@@ -37,21 +37,6 @@
 [submodule "plugins/mail"]
 	path = plugins/mail
 	url = git@github.com:kearisp/wocker-mail-plugin.git
-[submodule "plugins/mariadb"]
-	path = plugins/mariadb
-	url = git@github.com:kearisp/wocker-mariadb-plugin.git
-[submodule "plugins/memcached"]
-	path = plugins/memcached
-	url = git@github.com:kearisp/wocker-memcached-plugin.git
-[submodule "plugins/mongodb"]
-	path = plugins/mongodb
-	url = git@github.com:kearisp/wocker-mongodb-plugin.git
-[submodule "plugins/pgsql"]
-	path = plugins/pgsql
-	url = git@github.com:kearisp/wocker-pgsql-plugin.git
-[submodule "plugins/redis"]
-	path = plugins/redis
-	url = git@github.com:kearisp/wocker-redis-plugin.git
 [submodule "plugins/rproxy"]
 	path = plugins/rproxy
 	url = git@github.com:kearisp/wocker-rproxy-plugin.git

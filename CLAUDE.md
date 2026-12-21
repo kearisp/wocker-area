@@ -9,58 +9,13 @@ Wocker is a Docker-based workspace management CLI tool (monorepo). It uses a cus
 ## Commands
 
 ```bash
-# Build all packages (respects dependency order)
-npm run build
-
-# Build specific package or plugin
-npm run build:core
-npm run build:ws
-npm run build:plugin-pgsql
-
-# Watch mode for development
-npm start          # or npm run watch
-
-# Run all tests with coverage
-npm test
-
-# Run tests for a specific package
-npm run test:core
-npm run test:ws
-
 # Run a single test file
 npm test --workspace @wocker/core -- MyService.spec.ts
-
-# Watch tests
-npm run test-watch
-npm run test-watch:core
-
-# Remove all build artifacts and node_modules
-npm run clear
 ```
 
 ## Architecture
 
-**Monorepo with npm workspaces** — strict build order: `helpers` → `core` → everything else (enforced via `wait-on` polling for `.tsbuildinfo` files).
-
-```
-packages/
-  helpers/      # Standalone helpers, no @wocker deps (FileSystem, JsonEditor, Version*, Volume, exec/spawn)
-  core/         # DI framework, CLI routing, base module system
-  prompts/      # CLI prompts
-  testing/      # Test.createTestingModule() helper
-  docker/       # Docker API wrapper (dockerode)
-  docker-mock/  # Docker mock for tests (ModemMock)
-  ws/           # Main CLI entry point; composes all modules
-plugins/
-  cron/ elastic/ mail/ mariadb/ memcached/ mongodb/
-  pgsql/ redis/ rproxy/ storage/ ...
-```
-
-**DI System** (`packages/core`): decorator-based with `@Injectable()`, `@Module()`, `@Inject()`. Commands are registered with `@Command()` on controller classes; CLI completions via `@Completion()`.
-
-**Plugin system** (`packages/ws/src/modules/plugin/`): plugins are ES modules loaded dynamically, each decorated with `@Plugin()` and containing their own controllers and services.
-
-**Entry point**: `packages/ws/src/main.ts` → `AppModule` imports CoreModule, DockerModule, ProjectModule, PresetModule, PluginModule (dynamic), KeystoreModule, ProxyModule.
+**Monorepo with npm workspaces** — strict build order: `helpers` (standalone, no `@wocker` deps) → `core` → everything else (enforced via `wait-on` polling for `.tsbuildinfo` files).
 
 ## Testing
 
@@ -76,13 +31,6 @@ const service = context.get(MyService);
 - Override providers with `.overrideProvider(Dep).useValue(mock)`
 - For Docker tests, use `ModemMock` from `@wocker/docker-mock-module`
 - **When adding tests: only modify test files. If production code appears buggy, stop and ask.**
-
-## TypeScript Config
-
-- Target: ES2020, Module: CommonJS, output to `./lib`
-- Decorators enabled (`experimentalDecorators`, `emitDecoratorMetadata`)
-- `strictNullChecks: false`
-- Each package has `tsconfig.json` (dev) + `tsconfig.build.json` (excludes tests)
 
 ## Code Style
 
